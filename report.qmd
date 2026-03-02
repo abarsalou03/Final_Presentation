@@ -1,0 +1,277 @@
+---
+title: "My Final Project"
+subtitle: "An Interactive GEDCOM Shiny Application"
+author: "Alyson Barsalou"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    transition: fade
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+## Introduction
+
+<span class="pill">Research Area</span>
+
+This project focuses on applying bioinformatics tools to genealogical data.
+
+<div class="callout">
+<ul>
+<li>Analyzing structured family tree data</li>
+<li>Supporting adoptees</li>
+<li>Visualizing biological connections</li>
+</ul>
+</div>
+
+## What is GEDCOM?
+
+<span class="pill">Data Format</span>
+
+GEDCOM stands for:  
+<strong>Genealogical Data Communication</strong>
+
+<div class="callout">
+<ul>
+<li>A standardized text based file format</li>
+<li>Used by genealogy platforms to store family trees</li>
+<li>Designed to represent individuals and relationships</li>
+</ul>
+</div>
+
+A GEDCOM file contains:
+
+- Individual IDs (such as @I1@)
+- Family IDs (such as @F1@)
+- Parent-child relationships
+- Spousal relationships
+- Birth and death information
+
+> Although structured, GEDCOM files are difficult for non-technical users to interpret directly.
+
+## GEDCOM File Example 
+
+```text
+0 @I1@ INDI
+1 NAME John /Smith/
+1 SEX M
+1 BIRT
+2 DATE 14 FEB 1975
+1 FAMC @F1@
+
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I3@
+1 CHIL @I1@
+```
+
+## Why This Matters
+
+<span class="pill">The Problem</span>
+
+<div class="callout">
+<ul>
+<li>GEDCOM files are not visually intuitive</li>
+<li>Require technical parsing</li>
+<li>Difficult to navigate for large families</li>
+</ul>
+</div>
+
+For adoptees or individuals exploring biological lineage:
+
+- Understanding relationships can be overwhelming
+- Visualizing generational structure is challenging
+- Extracting meaningful summaries requires technical tools
+
+## Important Data Information
+
+<span class="pill">Data Structure</span>
+
+Genealogical data is fundamentally:
+
+<div class="callout">
+<ul>
+<li>A network structure</li>
+<li>A hierarchical system (generations)</li>
+<li>A relational database (IDs linking individuals to families)</li>
+</ul>
+</div>
+
+Key structural elements:
+
+- Nodes = individuals
+- Edges = relationships
+- Tree distance = generational distance
+
+## Common Summaries in Genealogical Data
+
+<span class="pill">Descriptive Metrics</span>
+
+<div class="callout">
+<ul>
+<li>Total number of individuals</li>
+<li>Number of families</li>
+<li>Maternal vs paternal branch size</li>
+<li>Individual relationship counts</li>
+</ul>
+</div>
+
+These summaries help answer:
+
+- How large is this family network?
+- How many generations are represented?
+- Where does a specific individual fit?
+
+## Important Visualizations
+
+<span class="pill">Visual Interpretation</span>
+
+### Family Tree Graphs
+
+<div class="callout">
+<ul>
+<li>Node-edge diagrams (Pedigree)</li>
+<li>Display parent-child relationships</li>
+<li>Show generational hierarchy</li>
+</ul>
+</div>
+
+### Branch Filtering
+
+- Maternal lineage
+- Paternal lineage
+- Full ancestry
+
+## Family Tree Example
+
+<span class="pill">How to Read It</span>
+
+<div class="callout">
+<ul>
+<li><strong>Boxes</strong> = individuals</li>
+<li><strong>Arrows</strong> = parent → child</li>
+<li><strong>Top</strong> = older generation</li>
+<li><strong>Bottom</strong> = younger generation</li>
+</ul>
+</div>
+
+This is the same structure my Shiny app generates after parsing the GEDCOM file.
+
+```{r}
+#| echo: false
+library(DiagrammeR)
+
+grViz("
+digraph family_tree {
+  graph [rankdir=TB, bgcolor='transparent']
+  node  [shape=box, style='rounded,filled', fillcolor= 'grey', color='black', fontsize=16]
+  edge  [color='#0F172A', penwidth=2, arrowsize=0.8]
+
+  G1A [label='Grandparent A']
+  G1B [label='Grandparent B']
+  P1  [label='Parent']
+  C1  [label='Child']
+
+  G1A -> P1
+  G1B -> P1
+  P1  -> C1
+
+  {rank=same; G1A; G1B}
+}
+")
+```
+
+The ShinyApp also highlights boxes in yellow and arrows in red for selected individuals chosen by the user.
+
+## The Shiny Application
+
+<span class="pill">GEDCOM Explorer + Relationship Tools</span>
+
+<div class="callout">
+<ul>
+<li>Accepts uploaded GEDCOM files</li>
+<li>Parses structured genealogical records</li>
+<li>Converts hierarchical data into readable formats</li>
+<li>Generates dynamic family tree visualizations</li>
+</ul>
+</div>
+
+The goal was to bridge raw genealogical data and interpretation.
+
+## Why I Developed This App
+
+<span class="pill">Motivation</span>
+
+<div class="callout">
+<ul>
+<li>Improves usability of GEDCOM data</li>
+<li>Provides visual interpretation of relationships</li>
+<li>Supports adoptees navigating ancestry</li>
+<li>Demonstrates applied bioinformatics</li>
+</ul>
+</div>
+
+The project demonstrates:
+
+- Dynamic filtering
+- Graph rendering
+- Structured text parsing
+- Reporting methods
+
+## What I Used
+
+<span class="pill">Technology Stack</span>
+
+<div class="callout">
+<ul>
+<li>R</li>
+<li>Shiny</li>
+<li>tidyverse</li>
+<li>DiagrammeR</li>
+<li>bslib</li>
+</ul>
+</div>
+
+Core components include:
+
+- Reactive file upload
+- GEDCOM parser
+- Search functionality
+- Branch filtering logic
+- Family tree rendering
+
+## Workflow Overview
+
+<span class="pill">User Experience</span>
+
+<div class="callout">
+<ul>
+<li>Upload GEDCOM file</li>
+<li>Search for an individual</li>
+<li>View structured information table</li>
+<li>Generate family tree visualization</li>
+<li>Explore relational outputs</li>
+</ul>
+</div>
+
+<div class="accent-line">
+Raw Data → Parsing → Structured Data → Visualization → Interpretation
+</div>
+
+## Future Directions
+
+<span class="pill">Next Steps</span>
+
+<div class="callout">
+<ul>
+<li>Chromosome-level DNA overlap visualization</li>
+<li>Relationship probability modeling</li>
+<li>Spark Tank development</li>
+</ul>
+</div>
+
+# THANK YOU!
